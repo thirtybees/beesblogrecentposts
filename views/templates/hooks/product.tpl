@@ -33,12 +33,12 @@
 									<a class="beesblogrecentposts-title" href="{$post->link|escape:'htmlall':'UTF-8'}" title="{$post->title|escape:'htmlall':'UTF-8'}">
 										{assign var=imagePath value=Media::getMediaPath(BeesBlog::getPostImagePath($post->id))}
 										{if ($imagePath)}
-										<img class="img-responsive" src="{$imagePath|escape:'htmlall':'UTF-8'}" title="{$post->title|escape:'htmlall':'UTF-8'}" />
+										<img class="img-responsive" src="{$imagePath|escape:'htmlall':'UTF-8'}" alt="" />
 										{/if}
 										{$post->title|escape:'htmlall':'UTF-8'}
 									</a>
 								</h3>
-								<p>{$post->content|truncate:'150'|strip_tags}</p>
+								<p>{$post->content|strip_tags|truncate:150}</p>
 								<p>
 									<i class="icon icon-calendar"></i> {$post->published|date_format}
 									<i class="icon icon-eye"></i> {$post->viewed|intval}
